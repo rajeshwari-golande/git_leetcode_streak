@@ -1,0 +1,69 @@
+// Pattern: CHANGE_ME
+// Difficulty: Medium
+// Problem: 785. Is Graph Bipartite?
+// Link: https://leetcode.com/problems/is-graph-bipartite
+
+class Solution:
+#BFS iterative(preferred more than dfs here):
+    def isBipartite(self, graph: list[list[int]]) -> bool:
+    # An independent set is a collection of vertices in which no two vertices are directly connected by an edge.
+    # A graph is called bipartite if we can divide all its vertices (nodes) into exactly two groups such that:
+
+    # No two nodes belonging to the same group are directly connected by an edge.
+
+    # In other words:
+    # - Every edge must connect a node from Group A to Group B.
+    # - No edge should exist between two nodes in Group A.
+    # - No edge should exist between two nodes in Group B.
+
+    #color code:
+    # -1	Node is not visited / not colored yet.
+    # 0	Node belongs to Group A.
+    # 1	Node belongs to Group B.
+    
+        V=len(graph)
+        color=[-1]*V #-1 for unvisited
+        for i in range(V):
+            if color[i]!=(-1):
+                continue
+            q=deque([i])
+            color[i]=0
+            while q:
+                node=q.popleft()
+                for neighbour in graph[node]:
+                    if color[neighbour]==-1:
+                        color[neighbour]=1-color[node]
+                        q.append(neighbour)
+                    else:
+                        if color[neighbour]==color[node]:
+                            return False
+        return True
+
+    
+#DFS recursive
+    # def isBipartite(self, graph: list[list[int]]) -> bool:
+    #     V=len(graph)
+    #     color=[-1]*V
+    #     def dfs(node):
+    #         for neighbour in graph[node]:
+    #             if color[neighbour]==-1:
+    #                 color[neighbour]=1-color[node]
+    #                 if not dfs(neighbour):
+    #                     return False
+    #             else:
+    #                 if color[node]==color[neighbour]:
+    #                     return False
+    #         return True
+    #     for i in range(V):
+    #         if color[i]==(-1):
+    #             color[i]=0
+    #             if not dfs(i):
+    #                 return False
+    #     return True
+
+
+Complexity	            BFS (Iterative) 	DFS (Recursive)
+Time Complexity	        \(O(V+E)\)	        \(O(V+E)\)
+Auxiliary Space	        \(O(V)\)	        \(O(V)\)
+Extra data structure	Queue	            Recursion stack
+Traversal	            Level by level	    Depth first
